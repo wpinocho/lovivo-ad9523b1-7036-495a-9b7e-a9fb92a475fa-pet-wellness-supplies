@@ -103,9 +103,9 @@ export const AuthDialog = ({ open, onOpenChange }: AuthDialogProps) => {
       onOpenChange(open)
       if (!open) resetForm()
     }}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md bg-background border-border">
         <DialogHeader>
-          <DialogTitle>
+          <DialogTitle className="text-foreground">
             {step === 'email' ? 'Sign in' : 'Verify code'}
           </DialogTitle>
           <DialogDescription>
@@ -119,7 +119,7 @@ export const AuthDialog = ({ open, onOpenChange }: AuthDialogProps) => {
         {step === 'email' ? (
           <div className="space-y-4 pt-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email *</Label>
+              <Label htmlFor="email" className="text-foreground">Email *</Label>
               <Input
                 id="email"
                 type="email"
@@ -128,6 +128,7 @@ export const AuthDialog = ({ open, onOpenChange }: AuthDialogProps) => {
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={loading}
                 onKeyDown={(e) => e.key === 'Enter' && handleSendCode()}
+                className="bg-background border-border text-foreground"
               />
             </div>
 
@@ -156,12 +157,12 @@ export const AuthDialog = ({ open, onOpenChange }: AuthDialogProps) => {
                 disabled={loading}
               >
                 <InputOTPGroup>
-                  <InputOTPSlot index={0} />
-                  <InputOTPSlot index={1} />
-                  <InputOTPSlot index={2} />
-                  <InputOTPSlot index={3} />
-                  <InputOTPSlot index={4} />
-                  <InputOTPSlot index={5} />
+                  <InputOTPSlot index={0} className="bg-background border-border" />
+                  <InputOTPSlot index={1} className="bg-background border-border" />
+                  <InputOTPSlot index={2} className="bg-background border-border" />
+                  <InputOTPSlot index={3} className="bg-background border-border" />
+                  <InputOTPSlot index={4} className="bg-background border-border" />
+                  <InputOTPSlot index={5} className="bg-background border-border" />
                 </InputOTPGroup>
               </InputOTP>
 

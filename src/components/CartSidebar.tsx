@@ -60,11 +60,11 @@ export const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent side="right" className="w-full sm:w-96 p-0" aria-describedby="cart-description">
-        <div className="flex flex-col h-full">
-          <SheetHeader className="p-6 border-b">
+      <SheetContent side="right" className="w-full sm:w-96 p-0 bg-background border-border" aria-describedby="cart-description">
+        <div className="flex flex-col h-full bg-background">
+          <SheetHeader className="p-6 border-b border-border bg-background">
             <div className="flex items-center justify-between">
-              <SheetTitle>Shopping Cart</SheetTitle>
+              <SheetTitle className="text-foreground">Shopping Cart</SheetTitle>
             </div>
             <div id="cart-description" className="sr-only">
               Review and modify the products in your shopping cart
@@ -72,7 +72,7 @@ export const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
           </SheetHeader>
 
           {state.items.length === 0 ? (
-            <div className="flex-1 flex items-center justify-center p-6">
+            <div className="flex-1 flex items-center justify-center p-6 bg-background">
               <div className="text-center">
                 <h3 className="text-lg font-medium text-foreground mb-2">
                   Your cart is empty
@@ -88,9 +88,9 @@ export const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
           ) : (
             <>
               {/* Cart Items */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-4">
+              <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-background">
                 {state.items.map((item) => (
-                  <Card key={item.key}>
+                  <Card key={item.key} className="bg-card border-border">
                     <CardContent className="p-4">
                       <div className="flex items-start space-x-3">
                         <div className="w-16 h-16 bg-muted rounded-md overflow-hidden flex-shrink-0">
@@ -118,25 +118,25 @@ export const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
                                 variant="outline"
                                 size="icon"
                                 onClick={() => updateQuantity(item.key, item.quantity - 1)}
-                                className="h-7 w-7"
+                                className="h-7 w-7 bg-background"
                               >
                                 <Minus className="h-3 w-3" />
                               </Button>
-                              <span className="font-medium px-2 text-sm">
+                              <span className="font-medium px-2 text-sm text-foreground">
                                 {item.quantity}
                               </span>
                               <Button
                                 variant="outline"
                                 size="icon"
                                 onClick={() => updateQuantity(item.key, item.quantity + 1)}
-                                className="h-7 w-7"
+                                className="h-7 w-7 bg-background"
                               >
                                 <Plus className="h-3 w-3" />
                               </Button>
                             </div>
                             
                             <div className="text-right">
-                              <div className="font-semibold text-sm">
+                              <div className="font-semibold text-sm text-foreground">
                                 ${(((item.variant?.price ?? item.product.price) || 0) * item.quantity).toFixed(2)}
                               </div>
                               <Button
@@ -157,9 +157,9 @@ export const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
               </div>
 
               {/* Order Summary */}
-              <div className="border-t p-6">
+              <div className="border-t border-border p-6 bg-background">
                 <div className="space-y-3">
-                  <div className="flex justify-between font-semibold text-lg">
+                  <div className="flex justify-between font-semibold text-lg text-foreground">
                     <span>Total</span>
                     <span>${finalTotal.toFixed(2)}</span>
                   </div>
